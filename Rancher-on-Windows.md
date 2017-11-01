@@ -2,7 +2,7 @@
 
 ---
 ## Goal
-As we support windows container in Rancher v1.3, only experiential, our goal is always **what Docker can do, Rancher can do**. In Rancher, we always talk about Rancher microservice, load balancer, catalog and overlay network. So in long term, our goal is to have same experiment on Windows and Linux. Followings are what we need to implement on Windows.
+As we support windows container in Rancher v1.3, only experimental, our goal is always **what Docker can do, Rancher can do**. In Rancher, we always talk about Rancher microservice, load balancer, catalog and overlay network. So in long term, our goal is to have same experience on Windows and Linux. Followings are what we need to implement on Windows.
 
 * Microservice
 	* Network-service
@@ -15,7 +15,7 @@ As we support windows container in Rancher v1.3, only experiential, our goal is 
 	* The template can be deployed in Windows environment
 	* The users can know about the difference of template content between on Windows container and Linux container
 * Load balancer
-	* Load balance solution with AWS ELB
+	* Load balance solution with External LB on AWS
 
 * Enhancement:
 	* Adding labels on the Windows host when Adding host.
@@ -25,16 +25,13 @@ As we support windows container in Rancher v1.3, only experiential, our goal is 
 
 ## Limitation of Docker on Windows
 
-[TODO]rewrite
-
 * There are three kinds of network driver support by docker for windows server.
 	* nat
 	* transparent
 	* none
-  
+  The host and bridge network is not supported by Docker.
 * For now, the shared network namespace is not supported in Windows. So the overlay network service can not run in container. The service, like per-host-subnet service, needs to run as a windows host service.
-* Because the docker nat network is supported by WinNAT and the port mapping is supported by WinNAT. But in per-host-subnet, we use transparent with a local virtual subnet. So we are using `portproxy` function of `netsh` for port mapping. 
-* In per-host-subnet, the containers can talk to each other by route rules, but can not talk out side of the cluster. Because there is not any NAT when the network traffic going out.
+* The Docker nat network and port mapping in nat network is supported by WinNAT. When we use transparent network, it needs `portproxy` function of `netsh` to support port mapping in it.
 * Linux host can not be added into windows environment because the network and micro-service is not compatible with Linux environment.
 
 
@@ -47,7 +44,7 @@ Micro-service
 
 The metadata service in rancher needs to serve in 169.254.169.250:80. So the service will add this IP address to its network interface.
 
-In Linux environment, The DNS service will share the network with metadata so all the DNS nameserver in Rancher will point to 169.254.169.250:53. In Windows environment, network namespace cannot be shared between containers. So we decide to set the DNS service address to 169.254.169.251:53. Same as metadata service, it will add this IP address to its network interface.
+In Linux environment, The DNS service will share the network with metadata so all the DNS nameserver in Rancher will point to 169.254.169.250:53. In Windows environment, network namespace cannot be shared between containers. So we decide to set the DNS service address to 169.254.169.251. Same as metadata service, it will add this IP address to its network interface.
 
 The metadata service and DNS service need to be rebuilt base on `microsoft/nanoserver`.
 
@@ -94,6 +91,10 @@ Here are the technical details for network route:
 Here is the technical details for port mapping:
 
 * Port mapping will be supported by `netsh` portproxy module in the transparent network. The service will watch the metadata change and configure the port mapping rules for the container.
+
+Here is the problem to resolve:
+
+* The container in the transparent network will need SNAT for communicate with outer network.
 
 Catalog service
 ---
