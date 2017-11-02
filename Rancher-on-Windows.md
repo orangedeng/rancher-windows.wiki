@@ -38,6 +38,8 @@ Micro-service
 
 ### Network-service 
 
+The network service includes metadata service and DNS service.
+
 The metadata service in rancher needs to serve in 169.254.169.250:80. So the service will add this IP address to its network interface.
 
 In Linux environment, The DNS service will share the network with metadata so all the DNS nameserver in Rancher will point to 169.254.169.250:53. In Windows environment, network namespace cannot be shared between containers. So we decide to set the DNS service address to 169.254.169.251. Same as metadata service, it will add this IP address to its network interface.
