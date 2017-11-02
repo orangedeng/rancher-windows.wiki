@@ -6,7 +6,7 @@ As we support windows container in Rancher v1.3, only experimental, our goal is 
 
 * Microservice
 	* Network-service
-	* Health check service(Not mature)
+	* Health check service(Not supported yet)
 	* Scheduler service
 * Overlay network
 	* The per-host-subnet
