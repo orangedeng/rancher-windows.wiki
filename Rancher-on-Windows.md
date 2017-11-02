@@ -25,7 +25,7 @@ As we support windows container in Rancher v1.3, only experimental, our goal is 
 
 ## Limitation of Docker on Windows
 
-* There are three kinds of network driver support by docker for windows server. `nat`, `transparent` and `none`. The host and bridge network is not supported by Docker.
+* There are three kinds of network driver support by docker for windows server. `nat`, `transparent` and `none`. The host and bridge network is not supported by Docker on Windows.
 * For now, the shared network namespace is not supported in Windows. So the overlay network service can not run in container. The service, like per-host-subnet service, needs to run as a windows host service.
 * The Docker nat network and port mapping in nat network is supported by WinNAT. When we use transparent network, it needs `portproxy` function of `netsh` to support port mapping in it.
 * Linux host can not be added into windows environment because the network and micro-service is not compatible with Linux environment.
