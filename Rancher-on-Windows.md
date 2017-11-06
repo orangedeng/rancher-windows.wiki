@@ -66,7 +66,7 @@ Overlay Network
 The per-host-subnet service needs to create the subnet according to rancher host label, deal with the route rules of this host and set port mapping for containers.
 
 Here is the per-host-subnet model:
-![per-host-subnet](./per-host-subnet.jpg)
+![per-host-subnet](https://raw.githubusercontent.com/orangedeng/rancher-windows/master/per-host-subnet.jpg)
 
 The extra route rule for each subnet will be needed on each host. e.g. The route rules:
 
