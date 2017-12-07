@@ -72,8 +72,8 @@ The extra route rule for each subnet will be needed on each host. e.g. The route
 
 |Hostname|Route Rule|
 |---|---|
-|Host A|`route add 192.168.200.0 mask 255.255.255.0 172.16.0.3`|
-|Host B|`route add 192.168.100.0 mask 255.255.255.0 172.16.0.2`|
+|Host A|`route add 192.168.200.0 mask 255.255.255.0 10.0.0.3`|
+|Host B|`route add 192.168.100.0 mask 255.255.255.0 10.0.0.2`|
 
 Here are the technical details for network route:
 
