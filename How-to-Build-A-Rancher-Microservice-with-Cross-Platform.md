@@ -31,7 +31,7 @@ Server:
  Built:        Wed Oct 26 23:26:11 2016
  OS/Arch:      linux/amd64
 ```
-The server's and client's version should be greater than 1.12 and API version should be greater than 1.24.
+The server's and client's version should be greater than 1.12 and API version should be greater than 1.24. The OS of server must be Linux.
 
 2. Set environment `WINDOWS_DOCKER_HOST` by `export WINDOWS_DOCKER_HOST=<windows-host-ip>`.
 
