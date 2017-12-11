@@ -1,16 +1,15 @@
 ## Target
 * Build and push Docker images based on Linux and Windows.
 
-## Requirement
-
-* Windows Host with Docker, Docker version >= 1.12.2
-* Windows should allow port 2375 on firewall.(Can just disable Windows firewall by `netsh advfirewall set allprofile state off`)
-* Docker service should listen port 2375 by changing Docker configuration `c:\programdata\docker\config\daemon.json`.
-* A local Linux VM with Docker server. The Docker client on Desktop will connect to the Docker server on Linux by default. Docker version for client and server should be greater than 1.12.
-
 ## Supported Microservices
 * Metadata - [repo](https://github.com/rancher/rancher-metadata)
 * DNS - [repo](https://github.com/rancher/rancher-dns)
+
+## Requirement
+* A local Linux VM with Docker server. The Docker client on your OS will connect to the Docker server on Linux by default. Docker version for client and server should be greater than 1.12.
+* Windows host with Docker. Docker version should be greater than 1.12.2
+* The Windows host should allow port 2375 in firewall(Can just disable Windows firewall by `netsh advfirewall set allprofile state off`).
+* Docker service in Windows host should listen port 2375 by changing Docker configuration of `c:\programdata\docker\config\daemon.json`. Set content `{"hosts":["tcp://0.0.0.0:2375","npipe://"]}` in it.
 
 ## Step to build
 1. Check docker version
