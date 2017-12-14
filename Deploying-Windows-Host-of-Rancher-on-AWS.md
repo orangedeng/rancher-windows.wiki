@@ -56,3 +56,8 @@ stop-service rancher-per-host-subnet
 3. Remove containers in transparent network.
 4. Remove transparent network in docker with docker command `docker network rm transparent`.
 5. Use `devcon.exe` to uninstall virtual NIC. `& "c:\program files\rancher\devcon.exe remove *MSLOOP"`
+6. Remove rancher folders. 
+```
+rm "c:\program files\rancher"
+rm "c:\programdata\rancher"
+```
