@@ -43,3 +43,16 @@
 6. Check for nat setting with `netsh routing ip nat show interface`. It should including all the physical network adapter you have.
 
 
+## Steps to Remove Windows Hosts.
+
+1. Deacitvate and delete the host in Rancher UI.
+2. Run following commands to unreigster services and stop them in windows.
+```
+& "c:\program files\rancher\agent.exe --unregister-service"
+& "c:\program files\rancher\per-host-subnet.exe --unregister-service"
+stop-service rancher-agent
+stop-service rancher-per-host-subnet
+```
+3. Remove containers in transparent network.
+4. Remove transparent network in docker with docker command `docker network rm transparent`.
+5. Use `devcon.exe` to uninstall virtual NIC. `& "c:\program files\rancher\devcon.exe remove *MSLOOP"`
