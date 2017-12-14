@@ -14,7 +14,7 @@
 ## Steps to Create Rancher Windows Environment on AWS
 
 1. Create a VPC
-2. Create 2 subnet in this VPC
+2. Create 2 subnet in this VPC. In the following steps, we can them as subnet A and subnet B.
 3. Start a new instance of Rancher Server with subnet A. Run Rancher server and add a Windows environment.
 4. Create a new instance of Windows with subnet A. Wait for success and log in it with Remote Desktop. Subnet will have a public IP for internet.
 5. Add a new network interface in subnet B. Attach it into the Windows instance we just create.
