@@ -3,7 +3,7 @@
 * Host
 	* At least 1 core cpu
 	* At least 2GB memory (At least 1GB if using nano server)
-	* System OS: Windows Server 2016(Windows Server 1709)
+	* System OS: Windows Server 2016
 	* Windows Feature `RemoteAccess` and `Routing` installed
 	* Two NIC with network connected
 * Docker 
