@@ -23,7 +23,7 @@
 8. Set static ip of subnet B instead of DHCP. It will ensure that the route metric of subnet B will be greater than subnet B's.
 ```
 $ip=Get-NetIPAddress -ipaddress <subnet-B-ipaddress>
-set-NetIPInterface -ifIndex 20 -AddressFamily ipv4 -Dhcp Disabled
+set-NetIPInterface -ifIndex $ip.ifindex -AddressFamily $ip.addressfamily -Dhcp Disabled
 Remove-NetIPAddress -ifIndex $ip.ifIndex -AddressFamily $ip.AddressFamily -Confirm:$false
 $ip | New-NetIPAddress
 ```
