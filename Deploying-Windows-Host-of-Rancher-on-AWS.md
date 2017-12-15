@@ -20,7 +20,13 @@
 5. Add a new network interface in subnet B. Attach it into the Windows instance we just create.
 6. We can see two network interfaces with `ipconfig` and two IPs on them.
 7. Because Only one public IP can be assigned to an instance, we need to set the default route on the interface that has public IP. In this case, we need to use the interface from subnet A as default route interface. Use `get-netadapter` to find out the subnet A's and subnet B's interface indexs. 
-8. Set subnet B's interface default route `RouteMetric` greater than subnet A's with `Set-netroute -DestinationPrefix 0.0.0.0/0 -ifIndex <subnet-B-interface-index> -RouteMetric 255`.
+8. Set static ip of subnet B instead of DHCP. It will ensure that the route metric of subnet B will be greater than subnet B's.
+```
+$ip=Get-NetIPAddress -ipaddress <subnet-B-ipaddress>
+set-NetIPInterface -ifIndex 20 -AddressFamily ipv4 -Dhcp Disabled
+Remove-NetIPAddress -ifIndex $ip.ifIndex -AddressFamily $ip.AddressFamily -Confirm:$false
+$ip | New-NetIPAddress
+```
 9. Following the guide from `Add host` page.
 	* Install latest version of Windows.
 	* Install Windows features of `RemoteAccess` and `Routing`.
